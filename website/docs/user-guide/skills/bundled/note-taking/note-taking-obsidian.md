@@ -79,3 +79,36 @@ Use `patch` for focused note changes when the current content gives you stable c
 ## Wikilinks
 
 Obsidian links notes with `[[Note Name]]` syntax. When creating notes, use these to link related content.
+
+## AI attribution (mandatory for every vault write)
+
+The vault follows a strict provenance convention: bare text belongs to the human; everything an AI writes must carry its own visible marker. Apply these rules to all content you create or append — never produce unmarked prose in a note.
+
+Frontmatter rules:
+
+- Creating a new note → include `source: ai`, `ai_tool: hermes`, and `cssclasses: ai-note` in the frontmatter.
+- Appending to an existing note that has no `source` field → add `source: mixed` (do not add `cssclasses`).
+- Never write `source: human`, and never remove or downgrade an existing `source` value — only the human may declare human authorship.
+
+Body rules — wrap every block you write in one of these callouts:
+
+- `> [!ai] AI 分析 — Hermes · YYYY-MM-DD` — your own analysis, opinions, or conclusions.
+- `> [!ai-work] AI 整理 — Hermes · YYYY-MM-DD` — reorganizing or summarizing the user's own ideas (their content, your labor). When unsure which applies, use `[!ai]`.
+- Never write `[!ai-edited]` yourself — that marker is reserved for the human to apply after editing an AI block.
+
+Additional constraints:
+
+- Always put the tool name and date in the callout title so attribution survives without CSS.
+- Never write in the user's first-person voice, and never rewrite or delete the human's bare paragraphs unless explicitly asked; put additions in your own callout blocks instead.
+- If the user asks you to build on an `[!ai]` block that they appear to have edited, remind them to change it to `[!ai-edited]`.
+
+## Install the attribution kit (one-time setup)
+
+When the user asks to set up AI attribution / provenance for their vault:
+
+1. Resolve the vault path (see above).
+2. Copy `templates/ai-attribution.css` (relative to this skill directory) to `<vault>/.obsidian/snippets/ai-attribution.css` using `read_file` + `write_file`.
+3. Enable the snippet: read `<vault>/.obsidian/appearance.json` and add `"ai-attribution"` to the `enabledCssSnippets` array (create the array if missing). If the file cannot be edited safely, tell the user to enable it under Settings → Appearance → CSS snippets.
+4. Copy `templates/ai-note.md` into the user's template folder — check `<vault>/.obsidian/templates.json` (`folder` key) and the Templater config `<vault>/.obsidian/plugins/templater-obsidian/data.json` (`templates_folder` key) with `read_file`; if neither exists, copy it to the vault root as `AI 笔记模板.md`.
+5. Create `<vault>/AI 溯源/示例笔记.md` from `templates/ai-attribution-demo.md`, `<vault>/AI 溯源/月度自检.md` from `templates/ai-attribution-self-check.md`, and `<vault>/AI 溯源/给其他 AI 工具的指令.md` from `references/ai-attribution-prompt.md`.
+6. Verify: confirm the snippet file exists, `appearance.json` lists it, and the three notes render the `[!ai]`, `[!ai-work]`, and `[!ai-edited]` callouts. Ask the user to reload Obsidian if styles do not appear.

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   AI Attribution — 人机内容溯源 CSS snippet
+   安装：复制本文件到 <vault>/.obsidian/snippets/ai-attribution.css，
+   然后在 设置 → 外观 → CSS 代码片段 中启用。
+
+   配套约定（裸文本 = 人写的，无需任何标记）：
+     > [!ai]        AI 的分析/观点          → 紫罗兰
+     > [!ai-work]   AI 整理的用户自己的想法  → 灰蓝
+     > [!ai-edited] 人类编辑过的 AI 内容     → 青绿
+     frontmatter `cssclasses: ai-note`      → 整页顶部 AI 横幅
+   ========================================================================== */
+
+/* ---- [!ai] AI 的分析（紫罗兰） ---- */
+.callout[data-callout="ai"] {
+  --callout-color: 139, 92, 246;
+  --callout-icon: lucide-bot;
+  background-color: rgba(139, 92, 246, 0.08);
+  border-left: 3px solid rgb(139, 92, 246);
+}
+
+/* ---- [!ai-work] AI 整理——内容属于人，劳动属于 AI（灰蓝） ---- */
+.callout[data-callout="ai-work"] {
+  --callout-color: 100, 116, 139;
+  --callout-icon: lucide-clipboard-list;
+  background-color: rgba(100, 116, 139, 0.08);
+  border-left: 3px solid rgb(100, 116, 139);
+}
+
+/* ---- [!ai-edited] 人类已编辑的 AI 内容（青绿） ---- */
+.callout[data-callout="ai-edited"] {
+  --callout-color: 20, 184, 166;
+  --callout-icon: lucide-pencil;
+  background-color: rgba(20, 184, 166, 0.08);
+  border-left: 3px solid rgb(20, 184, 166);
+}
+
+/* 三种 AI callout 的标题加粗，扫一眼即可定位 */
+.callout[data-callout="ai"] .callout-title,
+.callout[data-callout="ai-work"] .callout-title,
+.callout[data-callout="ai-edited"] .callout-title {
+  font-weight: 600;
+}
+
+/* ---- 整页横幅：frontmatter 写 cssclasses: ai-note（source: ai 的笔记） ----
+   阅读模式和实时预览都会显示。 */
+.markdown-preview-view.ai-note > .markdown-preview-sizer::before,
+.markdown-source-view.mod-cm6.ai-note .cm-sizer::before {
+  content: "🤖 本篇为 AI 生成（source: ai）";
+  display: block;
+  margin-bottom: 1em;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: rgb(139, 92, 246);
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0.16),
+    rgba(139, 92, 246, 0.04)
+  );
+  border-left: 3px solid rgb(139, 92, 246);
+}
